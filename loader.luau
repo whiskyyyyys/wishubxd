@@ -1,16 +1,35 @@
 -- Shared loader: detects the game, fetches its encrypted hub module, and replaces any previous session.
 local REPO = "whiskyyyyys/wishubxd"
+-- Cache-buster: executors and CDNs cache identical HttpGet URLs, so every
+-- request gets a unique query string (GitHub ignores it and serves the file).
+local REV = tostring(os.time()) .. "-" .. tostring(math.random(100000, 999999))
 local base = "https://raw.githubusercontent.com/" .. REPO .. "/main/"
 
 -- Resolve the current main commit so fresh ciphertext is fetched instead of a CDN-cached branch path.
-pcall(function()
-    local body = game:HttpGet("https://api.github.com/repos/" .. REPO .. "/commits/main")
-    local decoded = game:GetService("HttpService"):JSONDecode(body)
-    local sha = type(decoded) == "table" and decoded.sha or nil
-    if type(sha) == "string" and #sha == 40 then
-        base = "https://raw.githubusercontent.com/" .. REPO .. "/" .. sha .. "/"
+do
+    local http = game:GetService("HttpService")
+    local urls = {
+        "https://api.github.com/repos/" .. REPO .. "/commits/main?cb=" .. REV,
+        "https://api.github.com/repos/" .. REPO .. "/git/ref/heads/main?cb=" .. REV,
+    }
+    for _, url in ipairs(urls) do
+        local resolved = pcall(function()
+            local decoded = http:JSONDecode(game:HttpGet(url))
+            local sha = type(decoded) == "table" and decoded.sha or nil
+            if type(decoded) == "table" and type(decoded.object) == "table" then
+                sha = decoded.object.sha or sha
+            end
+            if type(sha) == "string" and #sha == 40 then
+                base = "https://raw.githubusercontent.com/" .. REPO .. "/" .. sha .. "/"
+                return true
+            end
+            return false
+        end)
+        if resolved then
+            break
+        end
     end
-end)
+end
 
 -- Matches all sub-places of multi-place experiences.
 local universes = {
@@ -158,7 +177,7 @@ end
 
 local function compile(path)
     local ok, blob = pcall(function()
-        return game:HttpGet(base .. path)
+        return game:HttpGet(base .. path .. "?cb=" .. REV)
     end)
     if not ok or type(blob) ~= "string" or #blob < HEADER then
         return nil, path .. ": download failed: " .. tostring(blob)

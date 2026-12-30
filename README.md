@@ -26,7 +26,7 @@
 **Butuh:** `getgenv`, `loadstring`, dan `game:HttpGet`.
 
 ```lua
-loadstring(game:HttpGet("https://raw.githubusercontent.com/whiskyyyyys/wishubxd/main/loader.luau"))()
+loadstring(game:HttpGet("https://raw.githubusercontent.com/whiskyyyyys/wishubxd/main/loader.luau?cb=" .. os.time()))()
 ```
 
 Loader memilih modul berdasarkan universe ID (`game.GameId`), jadi semua place dalam satu experience memakai modul yang sama. Place yang punya `PlaceId` khusus (The Bunker, Cidro Janji) dipetakan lewat tabel override sebelum fallback ke universe ID. Experience yang belum terdaftar otomatis membuka `universal`.
