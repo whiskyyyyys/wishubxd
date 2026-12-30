@@ -38,7 +38,7 @@ Loader memilih modul berdasarkan universe ID (`game.GameId`), jadi semua place d
 
 | Game | Fitur | Modul |
 | --- | --- | --- |
-| [Blade Ball](https://www.roblox.com/games/15234596844) | Auto parry adaptif, clash engine, abilities, ESP & visual cosmetics | [bladeball](games/bladeball.enc) |
+| [Blade Ball](https://www.roblox.com/games/15234596844) | Auto parry adaptif, clash engine, abilities, ESP, visual cosmetics, Unlock All | [bladeball](games/bladeball.enc) |
 | [Build an AI](https://www.roblox.com/games/125668991074299) | Training HUD, auto buy, order queue, power protection, upgrade planner | [buildanai](games/buildanai.enc) |
 | [Cidro Janji](https://www.roblox.com/games/112171352246014) | Board message + spam, sign hijack/bulk, carry tools, AFK badge, glowstick RGB, dance/mirror, remote update 2026-12-23 | [cidro](games/cidro.enc) |
 | [Cursed Blade](https://www.roblox.com/games/76864623342260) | Farm, loot, gear, quest, combat, progression | [cursed](games/cursed.enc) |
@@ -54,7 +54,7 @@ Loader memilih modul berdasarkan universe ID (`game.GameId`), jadi semua place d
 | [Tale of Cultivation](https://www.roblox.com/games/132149821832641) | Cultivation HUD, auto train, breakthrough, quests, chests, merchant, AFK, combat, ESP | [taleofcultivation](games/taleofcultivation.enc) |
 | [The Bunker](https://www.roblox.com/games/133943904733338) | Movement (speed/jump/fly), teleport, billiard solver auto-play, sign tools, signal spoof & log | [bunker](games/bunker.enc) |
 | [Violence District](https://www.roblox.com/games/93978595733734) | Tagged ESP, radar, generator tracker, survivor/killer tools, emotes | [violencedistrict](games/violencedistrict.enc) |
-| Universal | Avatar, cosmetics, persona, animasi, kamera, lighting | [universal](games/universal.enc) |
+| Universal | Avatar, Korblox R/L, Headless, 13 expensive cosmetics, persona, animasi, kamera, lighting | [universal](games/universal.enc) |
 
 Modul tambahan di repo: [gakuran](games/gakuran.enc) dan [memedash](games/memedash.enc) (belum dipetakan ke universe ID di loader — panggil manual kalau place-nya sudah terdeteksi).
 
@@ -130,6 +130,7 @@ Di layar sentuh, tap tombol floating untuk membuka window. Layar sempit memakai 
 loader.luau     Deteksi game, ambil ciphertext, decrypt, lalu muat modul
 ui/lib.enc      Library window, kontrol, notifikasi, HUD, sprite icon (WXD1)
 ui/avatar.enc   Builder avatar untuk Evade / Universal (WXD1)
+ui/larp.enc     Engine Korblox R/L, Headless, dan expensive cosmetics untuk Universal (WXD1)
 games/*.enc     Modul game terenkripsi WXD1 + fallback Universal
 tools/          Helper OS input (PowerShell) + template webhook Discord
 .github/        Workflow announce ke Discord webhook

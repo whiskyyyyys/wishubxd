@@ -192,6 +192,13 @@ if slug == "evade" or slug == "universal" then
     end
     env.WIS_AVATAR = avatar()
 end
+if slug == "universal" then
+    local larp, why = compile("ui/larp.enc")
+    if not larp then
+        return die(why)
+    end
+    env.WIS_LARP = larp()
+end
 
 local prev = env.__WIS[slug]
 if prev and type(prev.unload) == "function" then
