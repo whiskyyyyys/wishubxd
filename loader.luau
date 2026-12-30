@@ -30,12 +30,18 @@ local universes = {
     [9710094699] = "rpgincremental",
 }
 
+-- Place-specific overrides for experiences whose universe ID maps elsewhere.
+local places = {
+    [133943904733338] = "bunker",
+    [112171352246014] = "cidro",
+}
+
 local function die(msg)
     warn("[wis] " .. tostring(msg))
     return nil
 end
 
-local slug = universes[game.GameId] or "universal"
+local slug = places[game.PlaceId] or universes[game.GameId] or "universal"
 
 do
     local missing = {}

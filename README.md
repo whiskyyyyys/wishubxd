@@ -10,13 +10,13 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-3b82f6?style=flat-square" alt="MIT License"></a>
-  <a href="#game-yang-didukung"><img src="https://img.shields.io/badge/games-14%20%2B%20universal-3b82f6?style=flat-square" alt="14 game modules plus universal"></a>
+  <a href="#game-yang-didukung"><img src="https://img.shields.io/badge/games-16%20%2B%20universal-3b82f6?style=flat-square" alt="16 game modules plus universal"></a>
   <a href="https://luau.org/"><img src="https://img.shields.io/badge/Luau-3b82f6?style=flat-square" alt="Luau"></a>
   <a href="https://github.com/whiskyyyyys/wishubxd"><img src="https://img.shields.io/badge/GitHub-wishubxd-111827?style=flat-square&logo=github&logoColor=white" alt="GitHub repository"></a>
 </p>
 
 <p align="center">
-  <sub><b>WIS</b> — hub script Roblox dengan window modern, 14 modul game, dan fallback Universal.</sub>
+  <sub><b>WIS</b> — hub script Roblox dengan window modern, 16 modul game, dan fallback Universal.</sub>
 </p>
 
 ---
@@ -29,7 +29,7 @@
 loadstring(game:HttpGet("https://raw.githubusercontent.com/whiskyyyyys/wishubxd/main/loader.luau"))()
 ```
 
-Loader memilih modul berdasarkan universe ID (`game.GameId`), jadi semua place dalam satu experience memakai modul yang sama. Experience yang belum terdaftar otomatis membuka `universal`.
+Loader memilih modul berdasarkan universe ID (`game.GameId`), jadi semua place dalam satu experience memakai modul yang sama. Place yang punya `PlaceId` khusus (The Bunker, Cidro Janji) dipetakan lewat tabel override sebelum fallback ke universe ID. Experience yang belum terdaftar otomatis membuka `universal`.
 
 > [!TIP]
 > Jalankan ulang loader untuk mengganti sesi lama. Window lama di-unload dulu lewat handle `__WIS[slug]`.
@@ -40,6 +40,7 @@ Loader memilih modul berdasarkan universe ID (`game.GameId`), jadi semua place d
 | --- | --- | --- |
 | [Blade Ball](https://www.roblox.com/games/15234596844) | Auto parry adaptif, clash engine, abilities, ESP & visual cosmetics | [bladeball](games/bladeball.enc) |
 | [Build an AI](https://www.roblox.com/games/125668991074299) | Training HUD, auto buy, order queue, power protection, upgrade planner | [buildanai](games/buildanai.enc) |
+| [Cidro Janji](https://www.roblox.com/games/112171352246014) | Board message + spam, sign hijack/bulk, carry tools, AFK badge, glowstick RGB, dance/mirror, remote update 2026-12-23 | [cidro](games/cidro.enc) |
 | [Cursed Blade](https://www.roblox.com/games/76864623342260) | Farm, loot, gear, quest, combat, progression | [cursed](games/cursed.enc) |
 | [Dance Now!](https://www.roblox.com/games/101348054552567) | Auto play, grade control, timing untuk semua mode | [dance](games/dance.enc) |
 | [Death Ball](https://www.roblox.com/games/15002061926) | Auto parry, target highlight, live ball stats | [deathball](games/deathball.enc) |
@@ -51,6 +52,7 @@ Loader memilih modul berdasarkan universe ID (`game.GameId`), jadi semua place d
 | [RPG Incremental [ALPHA]](https://www.roblox.com/games/96028240754059) | Status HUD, auto train/farm, auto XP zone, claims, inventory, database, ESP, rewards | [rpgincremental](games/rpgincremental.enc) |
 | [Snipe For Animals](https://www.roblox.com/games/134649509355224) | Auto snipe, tier/stage target, AFK train, upgrades, pets, ESP, teleports | [snipeanimals](games/snipeanimals.enc) |
 | [Tale of Cultivation](https://www.roblox.com/games/132149821832641) | Cultivation HUD, auto train, breakthrough, quests, chests, merchant, AFK, combat, ESP | [taleofcultivation](games/taleofcultivation.enc) |
+| [The Bunker](https://www.roblox.com/games/133943904733338) | Movement (speed/jump/fly), teleport, billiard solver auto-play, sign tools, signal spoof & log | [bunker](games/bunker.enc) |
 | [Violence District](https://www.roblox.com/games/93978595733734) | Tagged ESP, radar, generator tracker, survivor/killer tools, emotes | [violencedistrict](games/violencedistrict.enc) |
 | Universal | Avatar, cosmetics, persona, animasi, kamera, lighting | [universal](games/universal.enc) |
 
@@ -87,6 +89,14 @@ Loader juga mengenali sub-place lewat universe ID, termasuk [Evade `10324347967`
 - **Evade:** pilih slot loadout lalu pilih emote untuk di-assign. Pilih slot yang sama untuk batal; tanpa slot terpilih, emote langsung dimainkan.
 - **My Anime Mine:** tab Mine, Crew, dan Alerts berbagi meter ore-per-minute (tetap jalan walau auto mine mati). Collection meranking 10 stack karakter teratas.
 - **Death Ball:** auto parry memakai posisi bola, highlight target, dan cooldown deflect untuk memperkirakan waktu trigger Deflect.
+
+</details>
+
+<details>
+<summary>Catatan game: The Bunker &amp; Cidro Janji</summary>
+
+- **The Bunker** (`133943904733338`): tab Gerak, Teleport, Billiard, Sign, Signal, Log, Info. Speed/Jump/Fly/Teleport bereplikasi ke server; Billiard Auto Play default OFF dengan jeda berpikir acak (default 2.0–4.5 dtk) lalu pot terbaik atau safety shot. Sign server memakai RemoteFunction milik sendiri (cooldown 60 dtk, 45 char); override lokal, EffectRemote/Toast/Notification palsu, dan access spoof hanya terlihat di layar sendiri. API: `getgenv().__BunkerAllInOne` / `__BunkerAllInOneCleanup`.
+- **Cidro Janji** (`112171352246014`): tab Donasi, Carry, Visual, Tools, Remote, Info. Board memakai `Remotes.SubmitDonorMessage` (maks 120 char/baris, cooldown 60 dtk); spam rotasi berjalan setelah tombol Spam dinyalakan. Heading papan hanya bisa diubah lokal. Sign hijack/bulk memakai RemoteFunction Sign tiap pemain; carry memakai `CarryRemote` (jarak server ~20 studs). Remote update 2026-12-23 (dance speed, carry permission, AFK system, refresh avatar, DJ, title, clothing, settings, gift/role) berstatus statis dari decompile client dan belum diuji live. API: `getgenv().__CidroTrollCleanup`, `__CidroTrollAFK`, `__CidroTrollSign`.
 
 </details>
 
