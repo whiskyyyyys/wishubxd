@@ -38,7 +38,7 @@ Loader memilih modul berdasarkan universe ID (`game.GameId`), jadi semua place d
 
 | Game | Fitur | Modul |
 | --- | --- | --- |
-| [Blade Ball](https://www.roblox.com/games/15234596844) | Auto parry adaptif, clash engine, abilities, ESP, visual cosmetics, Unlock All | [bladeball](games/bladeball.enc) |
+| [Blade Ball](https://www.roblox.com/games/15234596844) | Auto parry adaptif, clash engine, abilities, ESP, visual cosmetics | [bladeball](games/bladeball.enc) |
 | [Build an AI](https://www.roblox.com/games/125668991074299) | Training HUD, auto buy, order queue, power protection, upgrade planner | [buildanai](games/buildanai.enc) |
 | [Cidro Janji](https://www.roblox.com/games/112171352246014) | Board message + spam, sign hijack/bulk, carry tools, AFK badge, glowstick RGB, dance/mirror, remote update 2026-12-23 | [cidro](games/cidro.enc) |
 | [Cursed Blade](https://www.roblox.com/games/76864623342260) | Farm, loot, gear, quest, combat, progression | [cursed](games/cursed.enc) |
