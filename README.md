@@ -1,12 +1,12 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="WIS — Roblox script hub" width="100%">
+  <img src="assets/banner.svg" alt="WISHUB — Roblox script hub" width="100%">
 </p>
 
 <p align="center">
-  <img src="assets/icons/xmas/01-santa-hat-animated.svg" alt="WIS logo" width="96">
+  <img src="assets/icons/xmas/01-santa-hat-animated.svg" alt="WISHUB logo" width="96">
 </p>
 
-<h1 align="center">WIS</h1>
+<h1 align="center">WISHUB</h1>
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-3b82f6?style=flat-square" alt="MIT License"></a>
@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  <sub><b>WIS</b> — hub script Roblox dengan window modern, 16 modul game, dan fallback Universal.</sub>
+  <sub><b>WISHUB</b> — hub script Roblox dengan window modern bertema Christmas (salju, lampu, Santa), layout adaptif PC & mobile, 16 modul game, dan fallback Universal.</sub>
 </p>
 
 ---
@@ -158,5 +158,5 @@ powershell -ExecutionPolicy Bypass -File tools\os_input_helper.ps1 -Port 28465
 
 ## Credits & License
 
-- **WIS** (`whiskyyyyys/wishubxd`) — hub script Roblox, lisensi [MIT](LICENSE).
+- **WISHUB** (`whiskyyyyys/wishubxd`) — hub script Roblox, lisensi [MIT](LICENSE).
 - Icons: [Font Awesome Free 7.3.1](https://fontawesome.com/) by Fonticons, Inc., lisensi [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
