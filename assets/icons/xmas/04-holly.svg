@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <clipPath id="clip"><rect width="512" height="512" rx="116"/></clipPath>
+    <g id="flake">
+      <path d="M0-0.9V0.9 M-0.78-0.45L0.78 0.45 M-0.78 0.45L0.78-0.45" fill="none" stroke="currentColor" stroke-width="0.12" stroke-linecap="round"/>
+      <path d="M-0.22-0.62L0-0.9L0.22-0.62 M0.56-0.1L0.78-0.45L0.34-0.55 M-0.56-0.1L-0.78-0.45L-0.34-0.55 M0.22 0.62L0 0.9L-0.22 0.62 M0.56 0.1L0.78 0.45L0.34 0.55 M-0.56 0.1L-0.78 0.45L-0.34 0.55" fill="none" stroke="currentColor" stroke-width="0.1" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#031712"/><stop offset=".5" stop-color="#073326"/><stop offset="1" stop-color="#0d5240"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#3ad6a0" stop-opacity=".28"/><stop offset=".65" stop-color="#1d8f68" stop-opacity=".08"/><stop offset="1" stop-color="#1d8f68" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ivory" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#fff0c9"/><stop offset="1" stop-color="#f0bf66"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f0c15f"/><stop offset=".5" stop-color="#fff3c9"/><stop offset="1" stop-color="#c18a2c"/>
+    </linearGradient>
+    <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#37b37a"/><stop offset="1" stop-color="#0f5a3f"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="12" stdDeviation="10" flood-color="#010b08" flood-opacity=".55"/>
+    </filter>
+  
+  </defs>
+  <g clip-path="url(#clip)">
+
+    <rect width="512" height="512" fill="url(#bg)"/>
+    <circle cx="256" cy="256" r="240" fill="url(#glow)"/>
+    <g color="#d9ffe9">
+      <use href="#flake" transform="translate(74 120) scale(20)" opacity=".35"/>
+      <use href="#flake" transform="translate(440 378) scale(20)" opacity=".35"/>
+      <use href="#flake" transform="translate(90 410) scale(14)" opacity=".3"/>
+    </g>
+    <g fill="#d9ffe9" opacity=".5">
+      <circle cx="420" cy="92" r="2.4"/><circle cx="60" cy="260" r="2"/><circle cx="456" cy="220" r="2.2"/><circle cx="138" cy="64" r="1.8"/>
+    </g>
+    <path d="M74 348 C150 300 214 386 292 338 C348 304 406 320 448 352" fill="none" stroke="url(#gold)" stroke-width="14" stroke-linecap="round" opacity=".85"/>
+    <path d="M74 366 C150 318 214 404 292 356 C348 322 406 338 448 370" fill="none" stroke="#b07a22" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+    <g filter="url(#shadow)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M136 200 L196 366 L256 242 L316 366 L376 200" stroke="#02140f" stroke-width="96"/>
+      <path d="M136 196 L196 362 L256 238 L316 362 L376 196" stroke="url(#ivory)" stroke-width="68"/>
+      <path d="M136 196 L196 362 L256 238 L316 362 L376 196" stroke="#ffffff" stroke-width="14" opacity=".6" transform="translate(-4 -5)"/>
+    </g>
+    <g transform="translate(372 138) rotate(8)" filter="url(#shadow)">
+      <path d="M0 0 C22 -34 72 -38 96 -10 C66 10 28 14 0 0 Z" fill="url(#leaf)"/>
+      <path d="M0 8 C30 26 66 34 98 56 C62 72 22 62 0 8 Z" fill="url(#leaf)"/>
+      <path d="M-6 4 C-36 -24 -74 -20 -96 4 C-68 22 -34 22 -6 4 Z" fill="url(#leaf)"/>
+      <path d="M0 0 C30 -12 60 -10 86 -6 M0 8 C30 30 58 44 86 52 M-6 4 C-34 -8 -60 -6 -84 2" fill="none" stroke="#0a3d2c" stroke-width="2.4" opacity=".6"/>
+      <circle cx="-6" cy="8" r="15" fill="#e0232f"/>
+      <circle cx="14" cy="18" r="13" fill="#c1131f"/>
+      <circle cx="-20" cy="24" r="11" fill="#a90f1c"/>
+      <circle cx="-9" cy="4" r="4" fill="#ff8a8a" opacity=".55"/>
+    </g>
+    <g transform="translate(132 398) rotate(-12)">
+      <path d="M0 0 C16 -24 50 -26 66 -6 C46 8 20 10 0 0 Z" fill="#1f7a4d"/>
+      <path d="M0 6 C20 18 44 22 66 38 C44 50 16 42 0 6 Z" fill="#2a9a63"/>
+      <circle cx="4" cy="10" r="10" fill="#e0232f"/>
+      <circle cx="20" cy="16" r="8" fill="#c1131f"/>
+    </g>
+  
+  </g>
+</svg>

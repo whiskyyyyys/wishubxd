@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <clipPath id="clip"><rect width="512" height="512" rx="116"/></clipPath>
+    <g id="flake">
+      <path d="M0-0.9V0.9 M-0.78-0.45L0.78 0.45 M-0.78 0.45L0.78-0.45" fill="none" stroke="currentColor" stroke-width="0.12" stroke-linecap="round"/>
+      <path d="M-0.22-0.62L0-0.9L0.22-0.62 M0.56-0.1L0.78-0.45L0.34-0.55 M-0.56-0.1L-0.78-0.45L-0.34-0.55 M0.22 0.62L0 0.9L-0.22 0.62 M0.56 0.1L0.78 0.45L0.34 0.55 M-0.56 0.1L-0.78 0.45L-0.34 0.55" fill="none" stroke="currentColor" stroke-width="0.1" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#041c1a"/><stop offset=".5" stop-color="#0a3f37"/><stop offset="1" stop-color="#126457"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#3ee0c2" stop-opacity=".3"/><stop offset=".65" stop-color="#1f9c84" stop-opacity=".08"/><stop offset="1" stop-color="#1f9c84" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="46" height="46" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="2" fill="#8ff5e2" opacity=".12"/><circle cx="31" cy="30" r="1.4" fill="#8ff5e2" opacity=".1"/>
+    </pattern>
+    <pattern id="candy" width="34" height="34" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
+      <rect width="34" height="34" fill="#fff8f8"/>
+      <rect width="15" height="34" fill="#d81f2f"/>
+    </pattern>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="12" stdDeviation="10" flood-color="#010a09" flood-opacity=".55"/>
+    </filter>
+  
+  </defs>
+  <g clip-path="url(#clip)">
+
+    <rect width="512" height="512" fill="url(#bg)"/>
+    <rect width="512" height="512" fill="url(#dots)"/>
+    <circle cx="256" cy="256" r="240" fill="url(#glow)"/>
+    <g color="#d8fff3">
+      <use href="#flake" transform="translate(80 104) scale(22)" opacity=".4"/>
+      <use href="#flake" transform="translate(436 392) scale(22)" opacity=".4"/>
+      <use href="#flake" transform="translate(440 120) scale(14)" opacity=".35"/>
+      <use href="#flake" transform="translate(76 400) scale(14)" opacity=".35"/>
+    </g>
+    <g filter="url(#shadow)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M136 182 L196 362 L256 238 L316 362 L376 182" stroke="#2a070d" stroke-width="96"/>
+      <path d="M136 182 L196 362 L256 238 L316 362 L376 182" stroke="#fff8f8" stroke-width="70"/>
+      <path d="M136 182 L196 362 L256 238 L316 362 L376 182" stroke="url(#candy)" stroke-width="70"/>
+      <path d="M136 182 L196 362 L256 238 L316 362 L376 182" stroke="#ffffff" stroke-width="14" opacity=".55" transform="translate(-4 -5)"/>
+    </g>
+    <g transform="translate(118 128) rotate(-18)" filter="url(#shadow)">
+      <circle r="34" fill="#ffffff"/>
+      <path d="M0 0 L0 -34 A34 34 0 0 1 29.4 -17 Z" fill="#e0232f"/>
+      <path d="M0 0 L29.4 -17 A34 34 0 0 1 29.4 17 Z" fill="#ffffff"/>
+      <path d="M0 0 L29.4 17 A34 34 0 0 1 0 34 Z" fill="#e0232f"/>
+      <path d="M0 0 L0 34 A34 34 0 0 1 -29.4 17 Z" fill="#ffffff"/>
+      <path d="M0 0 L-29.4 17 A34 34 0 0 1 -29.4 -17 Z" fill="#e0232f"/>
+      <path d="M0 0 L-29.4 -17 A34 34 0 0 1 0 -34 Z" fill="#ffffff"/>
+      <circle r="7" fill="#fff8f8"/>
+    </g>
+    <g transform="translate(402 360) rotate(22) scale(.82)" filter="url(#shadow)">
+      <circle r="34" fill="#ffffff"/>
+      <path d="M0 0 L0 -34 A34 34 0 0 1 29.4 -17 Z" fill="#e0232f"/>
+      <path d="M0 0 L29.4 -17 A34 34 0 0 1 29.4 17 Z" fill="#ffffff"/>
+      <path d="M0 0 L29.4 17 A34 34 0 0 1 0 34 Z" fill="#e0232f"/>
+      <path d="M0 0 L0 34 A34 34 0 0 1 -29.4 17 Z" fill="#ffffff"/>
+      <path d="M0 0 L-29.4 17 A34 34 0 0 1 -29.4 -17 Z" fill="#e0232f"/>
+      <path d="M0 0 L-29.4 -17 A34 34 0 0 1 0 -34 Z" fill="#ffffff"/>
+      <circle r="7" fill="#fff8f8"/>
+    </g>
+    <path d="M256 96 l10 28 28 10 -28 10 -10 28 -10 -28 -28 -10 28 -10 Z" fill="#fff3c9" opacity=".9"/>
+  
+  </g>
+</svg>

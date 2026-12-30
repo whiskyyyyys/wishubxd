@@ -1,0 +1,81 @@
+{
+  "content": "",
+  "username": "/wis",
+  "avatar_url": "https://raw.githubusercontent.com/whiskyyyyys/wishubxd/main/assets/wishub-icon-128.png",
+  "tts": false,
+  "flags": 32768,
+  "variables": "expr",
+  "embeds": [],
+  "components": [
+    {
+      "id": 399775850,
+      "type": 17,
+      "components": [
+        {
+          "id": 100001,
+          "type": 10,
+          "content": "# WIS HUB\n-# `wishubxd`  •  14 game modules + Universal"
+        },
+        {
+          "id": 100010,
+          "type": 14,
+          "divider": true,
+          "spacing": 1
+        },
+        {
+          "id": 100002,
+          "type": 10,
+          "content": "## Update terbaru\n-# Ganti teks ini dengan ringkasan commit / fitur yang baru masuk."
+        },
+        {
+          "id": 584853216,
+          "type": 14,
+          "divider": true,
+          "spacing": 1
+        },
+        {
+          "id": 100003,
+          "type": 10,
+          "content": "**Modul yang tersedia**\n`[+]` **Blade Ball** — auto parry adaptif, clash engine, abilities, ESP & visual cosmetics\n`[+]` **Build an AI** — training HUD, auto buy, order queue, power protection, upgrade planner\n`[+]` **Cursed Blade / Dance Now! / Death Ball / Demonology** — mini HUD, auto play, auto parry, detektor\n`[+]` **Evade** — emote loadout, carry preview, cosmetics, unlock-all, ESP, automation & traversal\n`[+]` **Fisch / Fish It** — visual rod, skin, bobber, aura, pet & inventory unlocker + Auto Fishing\n`[+]` **My Anime Mine / Snipe For Animals / Tale of Cultivation** — mining, crew, auto snipe, cultivation HUD\n`[+]` **RPG Incremental [ALPHA]** — auto train, smart farm, claims, inventory, database, ESP\n`[+]` **Violence District / Universal** — radar, survivor & killer tools, emotes, avatar & lighting suite"
+        },
+        {
+          "id": 584853217,
+          "type": 14,
+          "divider": true,
+          "spacing": 1
+        },
+        {
+          "id": 100004,
+          "type": 10,
+          "content": "**Cara pakai**\n`[*]` Loader memilih modul dari universe ID (`game.GameId`); experience tak terdaftar otomatis membuka Universal\n`[*]` Jalankan ulang loader untuk mengganti sesi lama — window lama di-unload lewat `__WIS[slug]`\n`[*]` Config tersimpan di `WIS_UI/preferences.json` dan file per-game (`WIS_UI/<game>.json`, `wis_<game>.json`)\n`[*]` Shortcut: `RightShift` / `Ctrl+U` buka-tutup window, `Ctrl+K` search, `H` HUD Build an AI"
+        },
+        {
+          "id": 741852963,
+          "type": 14,
+          "divider": true,
+          "spacing": 1
+        },
+        {
+          "id": 100005,
+          "type": 10,
+          "content": "-# Re-execute script to load the latest version."
+        },
+        {
+          "id": 100020,
+          "type": 1,
+          "components": [
+            {
+              "id": 100021,
+              "type": 2,
+              "style": 5,
+              "label": "Open Repository",
+              "url": "https://github.com/whiskyyyyys/wishubxd",
+              "action_set_id": "369454495"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "actions": {}
+}

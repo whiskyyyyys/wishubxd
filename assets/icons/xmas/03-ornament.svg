@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <clipPath id="clip"><rect width="512" height="512" rx="116"/></clipPath>
+    <g id="flake">
+      <path d="M0-0.9V0.9 M-0.78-0.45L0.78 0.45 M-0.78 0.45L0.78-0.45" fill="none" stroke="currentColor" stroke-width="0.12" stroke-linecap="round"/>
+      <path d="M-0.22-0.62L0-0.9L0.22-0.62 M0.56-0.1L0.78-0.45L0.34-0.55 M-0.56-0.1L-0.78-0.45L-0.34-0.55 M0.22 0.62L0 0.9L-0.22 0.62 M0.56 0.1L0.78 0.45L0.34 0.55 M-0.56 0.1L-0.78 0.45L-0.34 0.55" fill="none" stroke="currentColor" stroke-width="0.1" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1a0409"/><stop offset=".5" stop-color="#3b0a14"/><stop offset="1" stop-color="#66101f"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ff5a5a" stop-opacity=".32"/><stop offset=".65" stop-color="#b91c2c" stop-opacity=".08"/><stop offset="1" stop-color="#b91c2c" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ball" cx=".35" cy=".28" r=".85">
+      <stop offset="0" stop-color="#ff6b6b"/><stop offset=".35" stop-color="#d81f2f"/><stop offset=".75" stop-color="#9c0f1c"/><stop offset="1" stop-color="#5e0711"/>
+    </radialGradient>
+    <radialGradient id="shine" cx=".32" cy=".25" r=".55">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".55"/><stop offset=".5" stop-color="#ffffff" stop-opacity=".08"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff3c9"/><stop offset=".45" stop-color="#f0c15f"/><stop offset="1" stop-color="#b07a22"/>
+    </linearGradient>
+    <clipPath id="ballClip"><circle cx="256" cy="272" r="158"/></clipPath>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="12" stdDeviation="10" flood-color="#12030a" flood-opacity=".6"/>
+    </filter>
+  
+  </defs>
+  <g clip-path="url(#clip)">
+
+    <rect width="512" height="512" fill="url(#bg)"/>
+    <circle cx="256" cy="264" r="240" fill="url(#glow)"/>
+    <g fill="#ffd98a" opacity=".35">
+      <circle cx="86" cy="120" r="5"/><circle cx="444" cy="92" r="4"/><circle cx="70" cy="420" r="4"/><circle cx="452" cy="436" r="6"/><circle cx="418" cy="220" r="3"/>
+    </g>
+    <g color="#ffe7b0">
+      <use href="#flake" transform="translate(90 190) scale(18)" opacity=".4"/>
+      <use href="#flake" transform="translate(430 356) scale(18)" opacity=".4"/>
+    </g>
+    <path d="M256 0 V96" stroke="#f3c766" stroke-width="5" stroke-linecap="round"/>
+    <g filter="url(#shadow)">
+      <circle cx="256" cy="272" r="164" fill="url(#ball)"/>
+      <circle cx="256" cy="272" r="164" fill="none" stroke="url(#gold)" stroke-width="8" opacity=".9"/>
+      <circle cx="256" cy="272" r="146" fill="none" stroke="#ffe6a6" stroke-width="2" stroke-opacity=".45" stroke-dasharray="2 10" stroke-linecap="round"/>
+    </g>
+    <g clip-path="url(#ballClip)">
+      <circle cx="256" cy="272" r="160" fill="url(#shine)" opacity=".85"/>
+      <g fill="#ffe7b0" opacity=".55">
+        <circle cx="180" cy="180" r="2.6"/><circle cx="332" cy="158" r="2.2"/><circle cx="372" cy="246" r="2.4"/><circle cx="160" cy="332" r="2.2"/><circle cx="336" cy="368" r="2.6"/>
+      </g>
+      <g color="#ffe7b0" opacity=".5">
+        <use href="#flake" transform="translate(178 162) scale(14)"/>
+        <use href="#flake" transform="translate(352 206) scale(12)"/>
+        <use href="#flake" transform="translate(190 380) scale(12)"/>
+      </g>
+    </g>
+    <ellipse cx="196" cy="176" rx="42" ry="22" fill="#ffffff" opacity=".22" transform="rotate(-32 196 176)"/>
+    <g filter="url(#shadow)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M136 206 L196 366 L256 242 L316 366 L376 206" stroke="#6d0b16" stroke-width="82" opacity=".85"/>
+      <path d="M136 202 L196 362 L256 238 L316 362 L376 202" stroke="url(#gold)" stroke-width="56"/>
+      <path d="M136 202 L196 362 L256 238 L316 362 L376 202" stroke="#fff6d8" stroke-width="12" opacity=".6" transform="translate(-3 -4)"/>
+    </g>
+    <g filter="url(#shadow)">
+      <rect x="228" y="92" width="56" height="34" rx="8" fill="url(#gold)"/>
+      <circle cx="256" cy="86" r="14" fill="none" stroke="#f3c766" stroke-width="7"/>
+      <g transform="translate(256 70)">
+        <path d="M0 12 C-34 -22 -78 -10 -72 16 C-66 40 -24 30 0 12 Z" fill="#b91c2c"/>
+        <path d="M0 12 C34 -22 78 -10 72 16 C66 40 24 30 0 12 Z" fill="#d92b3a"/>
+        <path d="M0 12 C-26 4 -44 26 -34 44 C-22 60 -4 36 0 12 Z" fill="#9f1220"/>
+        <path d="M0 12 C26 4 44 26 34 44 C22 60 4 36 0 12 Z" fill="#c11f2f"/>
+        <circle cx="0" cy="12" r="12" fill="#f3c766"/>
+      </g>
+    </g>
+  
+  </g>
+</svg>
