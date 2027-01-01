@@ -1,6 +1,6 @@
 -- WIS probe: run in Blade Ball on the device that fails. Loads the pinned loader, then reports.
 local REPO = "whiskyyyyys/wishubxd"
-local LOADER_SHA = "afc674a1eea75aa20e35f9ac5988c80c4f432d6c"
+local LOADER_SHA = "45cf74ae2a12a888b1117c9053a3cfbe9a2bb0e4"
 local lines = {}
 local label
 local function refresh() if label then label.Text = table.concat(lines, "\n") end end
@@ -92,6 +92,7 @@ end)
 add("device touch=" .. touch .. " kb=" .. kb .. " game=" .. tostring(game.GameId) .. " place=" .. tostring(game.PlaceId))
 add("caps: getupvalues=" .. type(getupvalues) .. " getupvalue=" .. type(getupvalue) .. " getgc=" .. type(getgc) .. " firesignal=" .. type(firesignal))
 add("caps2: setfenv=" .. type(setfenv) .. " getfenv=" .. type(getfenv) .. " getthreadidentity=" .. type(getthreadidentity) .. " setthreadidentity=" .. type(setthreadidentity))
+add("caps3: getconnections=" .. type(getconnections) .. " getsignal=" .. type(getsignal) .. " getgenv=" .. type(getgenv) .. " gethui=" .. type(gethui) .. " buffer=" .. type(buffer) .. " filtergc=" .. type(filtergc))
 local vim = "nil"
 pcall(function()
     local ok, svc = pcall(game.GetService, game, "VirtualInputManager")
@@ -109,7 +110,8 @@ if not src then
     return
 end
 add("loader fetched=" .. #src)
-local fn, cerr = loadstring(src, "=wis_loader")
+local compiler = type(loadstring) == "function" and loadstring or load
+local fn, cerr = compiler(src, "=wis_loader")
 add("loader compile=" .. tostring(fn ~= nil) .. " " .. tostring(cerr or ""))
 if not fn then return end
 local trace = (type(debug) == "table" and type(debug.traceback) == "function") and debug.traceback or tostring
@@ -125,8 +127,12 @@ if api and api.st then
     local okM, mode = pcall(api.st.parryInputMode)
     add("resolved mode=" .. tostring(okM and mode or ("ERR " .. tostring(mode))))
     add("state press=" .. tostring(api.st.press) .. " deflect=" .. tostring(api.st.deflect) .. " whiff=" .. tostring(api.st.whiff) .. " death=" .. tostring(api.st.death))
+    if type(api.inputCaps) == "function" then
+        local okC, capsText = pcall(api.inputCaps)
+        add("input caps=" .. tostring(okC and capsText or capsText))
+    end
     local okD, diag = pcall(function() return api.diagnostics() end)
-    if okD and diag ~= nil then add("diagnostics=" .. tostring(diag):sub(1, 200)) end
+    if okD and diag ~= nil then add("diagnostics=" .. tostring(diag):sub(1, 420)) end
 else
     add("module api missing. __WIS=" .. tostring(g and g.__WIS ~= nil) .. " __WIS_ERR=" .. tostring(g and g.__WIS_ERR) .. " BBAP_LOAD_ERR=" .. tostring(g and g.BBAP_LOAD_ERR))
 end
