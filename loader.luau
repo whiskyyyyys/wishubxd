@@ -341,7 +341,7 @@ end
 
 -- Immutable commit pin for game modules/UI: branch paths (main) get stuck behind CDN
 -- caches (raw.githubusercontent served a stale loader while ?t= was set), SHA URLs never do.
-local PINNED = "e2b8713c915c0edbc0595aa8100521e037b2751a"
+local PINNED = "a25d7706499e57891c4666c74dd96bce4fc0b279"
 
 local function candidateUrls(path)
     local q = "?cb=" .. REV
