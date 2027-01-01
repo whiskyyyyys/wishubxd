@@ -5,15 +5,30 @@ local REPO = "whiskyyyyys/wishubxd"
 local REV = tostring(os.time()) .. "-" .. tostring(math.random(100000, 999999))
 local base = "https://raw.githubusercontent.com/" .. REPO .. "/main/"
 
+-- Shared env across executors: getgenv is UNC, but sandboxed clients may only expose getfenv.
+local function sharedEnv()
+    if type(getgenv) == "function" then
+        local ok, e = pcall(getgenv)
+        if ok and type(e) == "table" then
+            return e
+        end
+    end
+    if type(getfenv) == "function" then
+        local ok, e = pcall(getfenv)
+        if ok and type(e) == "table" then
+            return e
+        end
+    end
+    return _G
+end
+
 -- On-screen error/toast reporter. Mobile executors hide the console, so failure
--- reasons must be readable in-game. Also stored in getgenv() for tooling.
+-- reasons must be readable in-game. Also stored in the shared env for tooling.
 local function report(msg)
     local text = "[wis] " .. tostring(msg)
     pcall(warn, text)
-    local okEnv, env = pcall(getgenv)
-    if okEnv and type(env) == "table" then
-        env.__WIS_ERR = tostring(msg)
-    end
+    local env = sharedEnv()
+    env.__WIS_ERR = tostring(msg)
     pcall(function()
         local plr = game:GetService("Players").LocalPlayer
         if not plr then
@@ -201,8 +216,8 @@ do
             missing[#missing + 1] = name
         end
     end
-    need(type(getgenv) == "function", "getgenv")
-    need(type(loadstring) == "function", "loadstring")
+    need(type(getgenv) == "function" or type(getfenv) == "function", "getgenv/getfenv")
+    need(type(loadstring) == "function" or type(load) == "function", "loadstring/load")
     need(
         type(game.HttpGet) == "function"
             or type(game.HttpGetAsync) == "function"
@@ -222,7 +237,7 @@ do
     end
 end
 
-local env = getgenv()
+local env = sharedEnv()
 env.__WIS = env.__WIS or {}
 
 -- WXD1 payloads: magic (4) | nonce (12) | ChaCha20(key, counter=1, nonce) XOR plaintext.
@@ -326,7 +341,7 @@ end
 
 -- Immutable commit pin for game modules/UI: branch paths (main) get stuck behind CDN
 -- caches (raw.githubusercontent served a stale loader while ?t= was set), SHA URLs never do.
-local PINNED = "eb9564e752568923b3bc6c8415fb5a973eb0a36d"
+local PINNED = "e2b8713c915c0edbc0595aa8100521e037b2751a"
 
 local function candidateUrls(path)
     local q = "?cb=" .. REV
@@ -341,14 +356,20 @@ local function candidateUrls(path)
     return list
 end
 
--- Try loadstring and return the real error text (pcall keeps the 2nd return value).
+-- Some executors only expose `load`, others only `loadstring`.
+local loadChunk = (type(loadstring) == "function" and loadstring) or (type(load) == "function" and load) or nil
+
+-- Try the compiler and return the real error text (pcall keeps the 2nd return value).
 local function tryLoad(src, name)
-    local ok, fn, err = pcall(loadstring, src, name)
+    if type(loadChunk) ~= "function" then
+        return nil, "loadstring/load unavailable"
+    end
+    local ok, fn, err = pcall(loadChunk, src, name)
     if ok and type(fn) == "function" then
         return fn
     end
     local firstErr = ok and err or fn
-    local ok2, fn2, err2 = pcall(loadstring, src)
+    local ok2, fn2, err2 = pcall(loadChunk, src)
     if ok2 and type(fn2) == "function" then
         return fn2
     end
@@ -356,11 +377,11 @@ local function tryLoad(src, name)
     -- Some mobile executors choke on non-ASCII bytes (comment "-- WIS · Blade Ball").
     local clean = src:gsub("[\128-\255]", "")
     if clean ~= src then
-        local ok3, fn3, err3 = pcall(loadstring, clean, name)
+        local ok3, fn3, err3 = pcall(loadChunk, clean, name)
         if ok3 and type(fn3) == "function" then
             return fn3
         end
-        local ok4, fn4, err4 = pcall(loadstring, clean)
+        local ok4, fn4, err4 = pcall(loadChunk, clean)
         if ok4 and type(fn4) == "function" then
             return fn4
         end
