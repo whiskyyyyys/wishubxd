@@ -110,6 +110,17 @@ end
 -- request primitive exists or works for cross-domain URLs.
 local function fetchOnce(url)
     local res
+    -- request/http_request first: on Delta these work where game:HttpGet returns "".
+    if type(request) == "function" then
+        local ok, r = pcall(request, { Url = url, Method = "GET" })
+        if ok then
+            if type(r) == "table" and type(r.Body) == "string" and #r.Body > 0 then
+                return r.Body
+            elseif type(r) == "string" and #r > 0 then
+                return r
+            end
+        end
+    end
     if type(game.HttpGet) == "function" then
         local ok, r = pcall(function()
             return game:HttpGet(url)
@@ -124,16 +135,6 @@ local function fetchOnce(url)
         end)
         if ok and type(r) == "string" and #r > 0 then
             return r
-        end
-    end
-    if type(request) == "function" then
-        local ok, r = pcall(request, { Url = url, Method = "GET" })
-        if ok then
-            if type(r) == "table" and type(r.Body) == "string" and #r.Body > 0 then
-                return r.Body
-            elseif type(r) == "string" and #r > 0 then
-                return r
-            end
         end
     end
     if type(http_request) == "function" then
@@ -158,41 +159,10 @@ local function fetchOnce(url)
     return nil
 end
 
--- Resolve the current main commit so fresh ciphertext is fetched instead of a CDN-cached branch path.
+-- No api.github.com call here: Delta mobile blocks/blackholes api.github.com, which used to
+-- stall the loader before any game module fetch. Branch paths + a unique cache-buster query
+-- are enough; CDN mirrors cover executors that block raw.githubusercontent.com.
 local resolvedSha = nil
-do
-    local okHttp, http = pcall(function()
-        return game:GetService("HttpService")
-    end)
-    if okHttp and http then
-        local urls = {
-            "https://api.github.com/repos/" .. REPO .. "/commits/main?cb=" .. REV,
-            "https://api.github.com/repos/" .. REPO .. "/git/ref/heads/main?cb=" .. REV,
-        }
-        for _, url in ipairs(urls) do
-            local resolved = pcall(function()
-                local raw = fetchOnce(url)
-                if type(raw) ~= "string" then
-                    return false
-                end
-                local decoded = http:JSONDecode(raw)
-                local sha = type(decoded) == "table" and decoded.sha or nil
-                if type(decoded) == "table" and type(decoded.object) == "table" then
-                    sha = decoded.object.sha or sha
-                end
-                if type(sha) == "string" and #sha == 40 then
-                    resolvedSha = sha
-                    base = "https://raw.githubusercontent.com/" .. REPO .. "/" .. sha .. "/"
-                    return true
-                end
-                return false
-            end)
-            if resolved then
-                break
-            end
-        end
-    end
-end
 
 -- Matches all sub-places of multi-place experiences.
 local universes = {
@@ -355,18 +325,13 @@ local function decrypt(blob)
 end
 
 local function candidateUrls(path)
-    local ref = resolvedSha or "main"
     local q = "?cb=" .. REV
     local list = {
         base .. path .. q,
-        "https://cdn.jsdelivr.net/gh/" .. REPO .. "@" .. ref .. "/" .. path .. q,
-        "https://raw.githack.com/" .. REPO .. "/" .. ref .. "/" .. path .. q,
-        "https://cdn.statically.io/gh/" .. REPO .. "/" .. ref .. "/" .. path .. q,
+        "https://cdn.jsdelivr.net/gh/" .. REPO .. "@main/" .. path .. q,
+        "https://raw.githack.com/" .. REPO .. "/main/" .. path .. q,
+        "https://cdn.statically.io/gh/" .. REPO .. "/main/" .. path .. q,
     }
-    if resolvedSha then
-        -- raw.githubusercontent may be blocked or stale on some executors.
-        list[#list + 1] = "https://raw.githubusercontent.com/" .. REPO .. "/main/" .. path .. q
-    end
     return list
 end
 
