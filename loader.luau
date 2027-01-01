@@ -350,6 +350,19 @@ local function compileCode(body, name)
     if ok2 and type(fn2) == "function" then
         return fn2
     end
+    -- Some mobile executors return nil (no error) for source containing non-ASCII
+    -- bytes; comments like "-- WIS · Blade Ball" are the only non-ASCII in the module.
+    local clean = body:gsub("[\128-\255]", "")
+    if clean ~= body then
+        local ok3, fn3 = pcall(loadstring, clean, name)
+        if ok3 and type(fn3) == "function" then
+            return fn3
+        end
+        local ok4, fn4 = pcall(loadstring, clean)
+        if ok4 and type(fn4) == "function" then
+            return fn4
+        end
+    end
     return nil, tostring(fn2 or fn)
 end
 
