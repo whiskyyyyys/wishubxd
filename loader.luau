@@ -341,7 +341,7 @@ end
 
 -- Immutable commit pin for game modules/UI: branch paths (main) get stuck behind CDN
 -- caches (raw.githubusercontent served a stale loader while ?t= was set), SHA URLs never do.
-local PINNED = "830ebd64777feadca08e549ec663320715d432f8"
+local PINNED = "f967a95f4fc57ae1a1074d3bddd7ec09d5ac3e7b"
 
 local function candidateUrls(path)
     local q = "?cb=" .. REV
@@ -374,7 +374,7 @@ local function tryLoad(src, name)
         return fn2
     end
     local secondErr = ok2 and err2 or fn2
-    -- Some mobile executors choke on non-ASCII bytes (comment "-- WIS · Blade Ball").
+    -- Some mobile executors choke on non-ASCII bytes (comment "-- WIS ?? Blade Ball").
     local clean = src:gsub("[\128-\255]", "")
     if clean ~= src then
         local ok3, fn3, err3 = pcall(loadChunk, clean, name)
