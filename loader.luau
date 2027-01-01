@@ -547,6 +547,7 @@ local runOk, runErr = xpcall(function()
     local handle = {
         slug = slug,
         version = type(result) == "table" and result.version or tostring(result),
+        api = type(result) == "table" and result or nil,
     }
 
     function handle.unload()
