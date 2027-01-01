@@ -341,29 +341,97 @@ local function candidateUrls(path)
     return list
 end
 
-local function compileCode(body, name)
-    local ok, fn = pcall(loadstring, body, name)
+-- Try loadstring and return the real error text (pcall keeps the 2nd return value).
+local function tryLoad(src, name)
+    local ok, fn, err = pcall(loadstring, src, name)
     if ok and type(fn) == "function" then
         return fn
     end
-    local ok2, fn2 = pcall(loadstring, body)
+    local firstErr = ok and err or fn
+    local ok2, fn2, err2 = pcall(loadstring, src)
     if ok2 and type(fn2) == "function" then
         return fn2
     end
-    -- Some mobile executors return nil (no error) for source containing non-ASCII
-    -- bytes; comments like "-- WIS · Blade Ball" are the only non-ASCII in the module.
-    local clean = body:gsub("[\128-\255]", "")
-    if clean ~= body then
-        local ok3, fn3 = pcall(loadstring, clean, name)
+    local secondErr = ok2 and err2 or fn2
+    -- Some mobile executors choke on non-ASCII bytes (comment "-- WIS · Blade Ball").
+    local clean = src:gsub("[\128-\255]", "")
+    if clean ~= src then
+        local ok3, fn3, err3 = pcall(loadstring, clean, name)
         if ok3 and type(fn3) == "function" then
             return fn3
         end
-        local ok4, fn4 = pcall(loadstring, clean)
+        local ok4, fn4, err4 = pcall(loadstring, clean)
         if ok4 and type(fn4) == "function" then
             return fn4
         end
+        secondErr = secondErr or (ok4 and err4 or fn4)
     end
-    return nil, tostring(fn2 or fn)
+    return nil, tostring(secondErr or firstErr or err or "loadstring returned nil")
+end
+
+-- Delta's Luau compiler caps chunk-scope locals at 200; the module has 243.
+-- Strip `local` from column-0 declarations so they resolve as globals in a private
+-- env snapshot (no pollution of getgenv), bringing chunk registers near zero.
+local function flattenTopLevelLocals(src)
+    local out = {}
+    local count = 0
+    local text = (src:gsub("\r\n", "\n") .. "\n")
+    for line in text:gmatch("([^\n]*)\n") do
+        local rep = line
+        if line:match("^local%s+function%s+") then
+            rep = line:gsub("^local%s+", "", 1)
+            count = count + 1
+        elseif line:match("^local%s+[%a_]") then
+            rep = line:gsub("^local%s+", "", 1)
+            if rep:match("^[%a_][%w_,%s]*$") then
+                rep = rep .. " = nil"
+            end
+            count = count + 1
+        end
+        out[#out + 1] = rep
+    end
+    return table.concat(out, "\n"), count
+end
+
+local function compileFlat(body, name)
+    if type(setfenv) ~= "function" or type(getfenv) ~= "function" then
+        return nil, "setfenv/getfenv unavailable"
+    end
+    local flat, n = flattenTopLevelLocals(body)
+    if n == 0 then
+        return nil, "no top-level locals found"
+    end
+    local fn, err = tryLoad(flat, name)
+    if not fn then
+        return nil, "flattened compile failed: " .. tostring(err)
+    end
+    local okEnv, baseEnv = pcall(getfenv)
+    if not okEnv or type(baseEnv) ~= "table" then
+        return nil, "getfenv returned no table"
+    end
+    local priv = {}
+    for k, v in pairs(baseEnv) do
+        priv[k] = v
+    end
+    setmetatable(priv, { __index = baseEnv })
+    setfenv(fn, priv)
+    return fn
+end
+
+local function compileCode(body, name)
+    local fn, err = tryLoad(body, name)
+    if fn then
+        return fn
+    end
+    local msg = tostring(err)
+    if msg:find("local registers", 1, true) or msg:find("exceeded limit", 1, true) then
+        local flatFn, flatErr = compileFlat(body, name)
+        if flatFn then
+            return flatFn
+        end
+        return nil, msg .. " | flat: " .. tostring(flatErr)
+    end
+    return nil, msg
 end
 
 local function compile(path)
