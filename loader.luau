@@ -324,13 +324,19 @@ local function decrypt(blob)
     return table.concat(out)
 end
 
+-- Immutable commit pin for game modules/UI: branch paths (main) get stuck behind CDN
+-- caches (raw.githubusercontent served a stale loader while ?t= was set), SHA URLs never do.
+local PINNED = "153a63fa26b0b4104f311df439335e1f6f6e068b"
+
 local function candidateUrls(path)
     local q = "?cb=" .. REV
     local list = {
+        "https://raw.githubusercontent.com/" .. REPO .. "/" .. PINNED .. "/" .. path .. q,
+        "https://cdn.jsdelivr.net/gh/" .. REPO .. "@" .. PINNED .. "/" .. path .. q,
+        "https://raw.githack.com/" .. REPO .. "/" .. PINNED .. "/" .. path .. q,
+        "https://cdn.statically.io/gh/" .. REPO .. "/" .. PINNED .. "/" .. path .. q,
         base .. path .. q,
         "https://cdn.jsdelivr.net/gh/" .. REPO .. "@main/" .. path .. q,
-        "https://raw.githack.com/" .. REPO .. "/main/" .. path .. q,
-        "https://cdn.statically.io/gh/" .. REPO .. "/main/" .. path .. q,
     }
     return list
 end
