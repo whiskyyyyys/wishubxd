@@ -88,12 +88,13 @@ local function get(url)
     return nil
 end
 
+local PIN = "d6b7855d222e71b3d1afacc8d6127a2eb3de34ef"
 local urls = {
+    "https://raw.githubusercontent.com/whiskyyyyys/wishubxd/" .. PIN .. "/loader.luau?t=" .. REV,
+    "https://cdn.jsdelivr.net/gh/whiskyyyyys/wishubxd@" .. PIN .. "/loader.luau?t=" .. REV,
+    "https://raw.githack.com/whiskyyyyys/wishubxd/" .. PIN .. "/loader.luau?t=" .. REV,
+    "https://cdn.statically.io/gh/whiskyyyyys/wishubxd/" .. PIN .. "/loader.luau?t=" .. REV,
     "https://raw.githubusercontent.com/whiskyyyyys/wishubxd/main/loader.luau?t=" .. REV,
-    "https://raw.githubusercontent.com/whiskyyyyys/wishubxd/main/loader.luau",
-    "https://cdn.jsdelivr.net/gh/whiskyyyyys/wishubxd@main/loader.luau?t=" .. REV,
-    "https://raw.githack.com/whiskyyyyys/wishubxd/main/loader.luau?t=" .. REV,
-    "https://cdn.statically.io/gh/whiskyyyyys/wishubxd/main/loader.luau?t=" .. REV,
 }
 
 show("WIS boot: mulai, coba download loader...", Color3.fromRGB(140, 200, 255))
