@@ -88,7 +88,7 @@ local function get(url)
     return nil
 end
 
-local PIN = "73186a74421c8bfea4cee7a0e09b0614f2c49341"
+local PIN = "e6aff3d5714b3818e620190456f521ce6c09201e"
 local urls = {
     "https://raw.githubusercontent.com/whiskyyyyys/wishubxd/" .. PIN .. "/loader.luau?t=" .. REV,
     "https://cdn.jsdelivr.net/gh/whiskyyyyys/wishubxd@" .. PIN .. "/loader.luau?t=" .. REV,
