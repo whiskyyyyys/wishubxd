@@ -1,6 +1,6 @@
 -- WIS probe: run in Blade Ball on the device that fails. Loads the pinned loader, then reports.
 local REPO = "whiskyyyyys/wishubxd"
-local LOADER_SHA = "a193ec44ae641cccee9ad6e6e55ad4ea7dcf2ca4"
+local LOADER_SHA = "d5150615db47455d253cc12f86014f8caa6b7174"
 local lines = {}
 local label
 local function refresh() if label then label.Text = table.concat(lines, "\n") end end
